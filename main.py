@@ -157,6 +157,10 @@ def draw_sofa(c, rng):
     # a sprung spring poking out of the wreckage
     spring = [(452 + (18 if i % 2 else -18), 560 - i * 13) for i in range(7)]
     c.line(spring, (120, 124, 130), 6)
+    # burst trail: stuffing still arcing out of the tear toward the dog
+    for (x, y, r) in [(300, 356, 34), (384, 322, 26), (452, 356, 20),
+                      (238, 306, 22), (330, 640, 40), (706, 646, 36)]:
+        c.fluff(x, y, r, rng, shade=False)
 
 
 def draw_tail(c):
@@ -184,9 +188,9 @@ def draw_dog(c, rng):
     c.poly([(392, 520), (632, 520), (676, 820), (348, 820)], GOLD)
     c.ellipse((392, 500, 632, 700), GOLD)
     c.ellipse((428, 540, 596, 830), CREAM)          # cream chest bib
-    for i in range(6):                               # chest feathering
-        y = 600 + i * 38
-        c.arc((462, y, 562, y + 52), 15, 165, CREAM_D, 4)
+    for i in range(5):                               # soft chest feathering
+        y = 612 + i * 42
+        c.arc((472, y, 552, y + 44), 25, 155, (246, 222, 174), 4)
     # front legs, straight as table legs: a very good boy pose.
     # Outlined and set wide apart so they read against the cream chest.
     for x0 in (408, 556):
